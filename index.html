@@ -572,12 +572,12 @@ document.getElementById('btn-feedback').addEventListener('click',function(){
 (function(){
 var NAMES={hukou:'落户自测',salary:'到手工资',subsidy:'补贴自查',unemp:'失业金',live:'住哪决策',list:'30天清单',feedback:'意见收集'};
 var wrap=document.querySelector('.wrap')||document.body.children[2];
-function hideTool(){if(wrap)wrap.style.display='none';document.getElementById('backbar').style.display='none';document.getElementById('home-view').style.display='block';}
-function showTool(k){var hero=document.querySelector('.hero'),tabs=document.querySelector('.tabs');if(hero)hero.style.display='none';if(tabs)tabs.style.display='none';document.getElementById('home-view').style.display='none';if(wrap)wrap.style.display='block';document.getElementById('backbar').style.display='block';document.getElementById('backtitle').textContent=NAMES[k]||'';var t=document.getElementById('tab-'+k);if(t)t.click();}
+function hideTool(){if(wrap)wrap.style.display='none';var dv=document.getElementById('doc-view');if(dv)dv.style.display='none';document.getElementById('backbar').style.display='none';document.getElementById('home-view').style.display='block';}
+function showTool(k){var dv=document.getElementById('doc-view');if(dv)dv.style.display='none';var hero=document.querySelector('.hero'),tabs=document.querySelector('.tabs');if(hero)hero.style.display='none';if(tabs)tabs.style.display='none';document.getElementById('home-view').style.display='none';if(wrap)wrap.style.display='block';document.getElementById('backbar').style.display='block';document.getElementById('backtitle').textContent=NAMES[k]||'';var t=document.getElementById('tab-'+k);if(t)t.click();}
 document.querySelectorAll('.homemod').forEach(function(el){el.addEventListener('click',function(){showTool(el.getAttribute('data-k'));});});
 document.getElementById('backbtn').addEventListener('click',hideTool);
 var DOCS={source:'数据来自官方公开渠道：成都公安微户政、四川省人社厅、成都公积金中心、天府住房通等。租金为挂牌价估算。本工具只做自查指引，不代办、不承诺结果，办理以官方最新规定为准。',privacy:'仅收集你主动提交的意见；工资、工作地点等自查数据全在本机计算，不上传、不保留；不收集身份证、手机号、位置。意见存于微信云开发，仅开发者可见。'};
-document.querySelectorAll('.docrow').forEach(function(el){el.addEventListener('click',function(){alert(DOCS[el.getAttribute('data-d')]);});});
+document.querySelectorAll('.docrow').forEach(function(el){el.addEventListener('click',function(){var k=el.getAttribute('data-d');document.getElementById('home-view').style.display='none';if(wrap)wrap.style.display='none';document.getElementById('backbar').style.display='block';document.getElementById('backtitle').textContent=k==='source'?'内容来源与使用说明':'隐私协议';var dv=document.getElementById('doc-view');if(!dv){dv=document.createElement('div');dv.id='doc-view';dv.style.cssText='font-family:-apple-system,sans-serif;background:#f6f2ea;padding:16px;font-size:14px;line-height:1.85;color:#3d4f45;max-width:480px;margin:0 auto';document.getElementById('backbar').parentNode.insertBefore(dv,document.getElementById('backbar').nextSibling);}dv.style.display='block';dv.textContent=DOCS[k];});});
 hideTool();
 })();
 </script>
